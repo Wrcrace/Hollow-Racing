@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d10">
+  <meta name="description" content="Hollow Racing: una escudería STEM Racing de categoría Entry. Ingeniería, diseño y velocidad. Conoce el proyecto y conviértete en patrocinador.">
+  <title>Hollow Racing — Diseñamos el futuro. Competimos por él.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d10;
+      --panel: #11181d;
+      --panel-2: #172127;
+      --ink: #f3f6f4;
+      --muted: #9aa8aa;
+      --line: rgba(235,245,240,.12);
+      --accent: #f2c532;
+      --accent-2: #1d78d2;
+      --dark: #071014;
+      --display: "Barlow Condensed", Impact, sans-serif;
+      --body: "DM Sans", Arial, sans-serif;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .16;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--accent); font-size: .72rem; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 25px; height: 2px; background: var(--accent); }
+    .section { padding: 112px 0; }
+    .section-head { max-width: 720px; margin-bottom: 48px; }
+    .section-head h2 {
+      margin: 14px 0 14px; font: 800 clamp(2.6rem, 5vw, 4.8rem)/.93 var(--display);
+      letter-spacing: -.025em; text-transform: uppercase;
+    }
+    .section-head p { color: var(--muted); max-width: 620px; margin: 0; font-size: 1rem; }
+    .highlight { color: var(--accent); }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 12px;
+      min-height: 52px; padding: 0 22px; border: 1px solid transparent;
+      border-radius: 3px; background: var(--accent); color: var(--dark);
+      font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-3px); background: #e6ff83; }
+    .btn svg { width: 16px; height: 16px; }
+    .btn-outline { background: transparent; color: var(--ink); border-color: rgba(255,255,255,.28); }
+    .btn-outline:hover { background: rgba(255,255,255,.08); border-color: var(--accent); }
+    .tag {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px;
+      border: 1px solid var(--line); background: rgba(255,255,255,.035);
+      color: #d5dddd; font-size: .66rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
+    }
+    .tag i { width: 6px; height: 6px; display: inline-block; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+
+
+    .brand-crest {
+      width: 52px; height: 52px; object-fit: contain; border-radius: 50%;
+      background: #07101a; border: 1px solid rgba(242,197,50,.6);
+      box-shadow: 0 0 18px rgba(29,120,210,.18);
+    }
+    .footer-crest { width: 48px; height: 48px; }
+    .brand-name small { letter-spacing: .25em; }
+    .hero-crest {
+      position: absolute; z-index: 4; width: clamp(86px, 13vw, 150px);
+      right: 3%; top: 0; border-radius: 50%;
+      filter: drop-shadow(0 10px 24px rgba(0,0,0,.5));
+      border: 1px solid rgba(242,197,50,.4);
+    }
+    .hero h1 span { color: #f2c532; }
+    .eyebrow, .pillar-index, .visual-label, .panel-bottom { color: #f2c532; }
+    .btn { background: #f2c532; }
+    .btn:hover { background: #ffdf70; }
+    .btn-outline:hover { border-color: #f2c532; }
+    .facts { background: #125da5; color: #fff; }
+    .fact { border-color: rgba(255,255,255,.2); }
+    .check { background: #f2c532; }
+    .brand-mark { display: none; }
+
+    /* Navigation */
+    .nav {
+      position: fixed; z-index: 20; top: 0; left: 0; right: 0;
+      background: rgba(9,13,16,.82); border-bottom: 1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(18px);
+    }
+    .nav-inner { height: 78px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 220px; }
+    .brand-mark {
+      width: 39px; height: 39px; border: 2px solid var(--accent); border-radius: 50%;
+      display: grid; place-items: center; color: var(--accent); font: 900 1.08rem var(--display);
+      letter-spacing: -.08em; transform: skew(-9deg);
+    }
+    .brand-name { font: 800 1.35rem/.85 var(--display); letter-spacing: .035em; text-transform: uppercase; }
+    .brand-name small { display: block; margin-top: 5px; font: 700 .48rem var(--body); letter-spacing: .36em; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a:not(.btn) { color: #c1ccca; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; transition: color .2s; }
+    .nav-links a:not(.btn):hover { color: var(--accent); }
+    .nav-cta { min-height: 42px; padding-inline: 16px; font-size: .67rem; }
+    .menu-toggle { display: none; width: 42px; height: 42px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 3px; }
+
+    /* Hero */
+    .hero {
+      min-height: 760px; padding: 156px 0 72px; position: relative; display: flex; align-items: center;
+      overflow: hidden; isolation: isolate;
+    }
+    .hero::before {
+      content: ""; position: absolute; z-index: -2; inset: 0;
+      background: radial-gradient(ellipse at 76% 45%, rgba(166,209,29,.13), transparent 34%),
+                  linear-gradient(115deg, rgba(9,13,16,1) 28%, rgba(9,13,16,.88) 58%, rgba(9,13,16,.45));
+    }
+    .hero::after {
+      content: "HR"; position: absolute; z-index: -1; right: -3vw; top: 90px;
+      font: 900 clamp(18rem, 42vw, 42rem)/.8 var(--display); letter-spacing: -.1em;
+      color: rgba(255,255,255,.025); pointer-events: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: .88fr 1.12fr; align-items: center; gap: 28px; }
+    .hero-copy { position: relative; z-index: 2; }
+    .hero h1 {
+      max-width: 650px; margin: 22px 0 22px;
+      font: 900 clamp(4.6rem, 8.5vw, 8.7rem)/.79 var(--display);
+      letter-spacing: -.045em; text-transform: uppercase;
+    }
+    .hero h1 span { display: block; color: var(--accent); }
+    .hero-lead { max-width: 470px; color: #b7c1bf; font-size: 1.02rem; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 38px; color: #7f8e90; font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .hero-note::before { content: ""; width: 42px; height: 1px; background: var(--accent); }
+    .hero-visual { position: relative; min-width: 0; margin-right: -70px; }
+    .visual-frame { position: relative; padding: 24px 0; }
+    .visual-frame::before {
+      content: ""; position: absolute; inset: 8% 0 9% 8%;
+      border: 1px solid rgba(215,255,63,.22); transform: skewY(-8deg);
+    }
+    .visual-label {
+      position: absolute; top: 10px; right: 10px; z-index: 3; color: var(--accent);
+      font: 700 .65rem var(--body); letter-spacing: .2em;
+    }
+    .car-art { position: relative; z-index: 2; width: 100%; filter: drop-shadow(0 25px 28px rgba(0,0,0,.4)); overflow: visible; }
+    .orbit {
+      position: absolute; width: 370px; height: 370px; border: 1px solid rgba(215,255,63,.12);
+      border-radius: 50%; right: 12%; top: 1%; box-shadow: 0 0 0 35px rgba(215,255,63,.018), 0 0 0 70px rgba(215,255,63,.012);
+    }
+    .speedline { position: absolute; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: .5; animation: sweep 4s linear infinite; }
+    .speedline.one { width: 43%; top: 22%; left: 2%; }
+    .speedline.two { width: 30%; top: 72%; right: 0; animation-delay: 1.4s; }
+    .visual-foot { display: flex; justify-content: space-between; color: #7e8d8f; font: 700 .61rem var(--body); letter-spacing: .16em; text-transform: uppercase; }
+    @keyframes sweep { 0% { transform: translateX(-24px); opacity: 0; } 30% { opacity: .6; } 100% { transform: translateX(24px); opacity: 0; } }
+
+    /* Quick facts */
+    .facts { background: var(--accent); color: var(--dark); }
+    .facts-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .fact { min-height: 105px; padding: 23px 34px; display: flex; align-items: center; gap: 17px; border-right: 1px solid rgba(6,16,18,.2); }
+    .fact:last-child { border-right: 0; }
+    .fact strong { font: 900 2.45rem/.8 var(--display); text-transform: uppercase; }
+    .fact span { display: block; font-size: .66rem; font-weight: 800; letter-spacing: .13em; line-height: 1.35; text-transform: uppercase; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .about-copy h2 { margin: 15px 0 24px; font: 800 clamp(2.8rem, 5vw, 5rem)/.9 var(--display); text-transform: uppercase; }
+    .about-copy p { color: var(--muted); max-width: 540px; }
+    .about-copy p strong { color: var(--ink); }
+    .about-panel {
+      min-height: 370px; position: relative; padding: 34px;
+      background: linear-gradient(145deg, #182229, #0d1418);
+      border: 1px solid var(--line); overflow: hidden;
+    }
+    .about-panel::after {
+      content: ""; position: absolute; width: 250px; height: 250px; border: 1px solid rgba(215,255,63,.28);
+      border-radius: 50%; right: -55px; bottom: -115px; box-shadow: 0 0 0 24px rgba(215,255,63,.035), 0 0 0 48px rgba(215,255,63,.025);
+    }
+    .panel-number { font: 900 7rem/.75 var(--display); color: rgba(215,255,63,.12); }
+    .panel-title { max-width: 300px; margin-top: 25px; font: 800 2.1rem/.95 var(--display); text-transform: uppercase; }
+    .panel-copy { max-width: 320px; color: var(--muted); font-size: .88rem; }
+    .panel-bottom { position: absolute; bottom: 28px; left: 34px; color: var(--accent); font-size: .65rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+
+    /* Pillars */
+    .pillars { background: #0e1519; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .pillar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .pillar {
+      min-height: 245px; padding: 26px 23px; position: relative;
+      border: 1px solid var(--line); background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.008));
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .pillar:hover { transform: translateY(-6px); border-color: rgba(215,255,63,.55); }
+    .pillar-index { color: var(--accent); font: 700 .75rem var(--body); letter-spacing: .15em; }
+    .pillar-icon { width: 43px; height: 43px; display: grid; place-items: center; margin: 27px 0 20px; border: 1px solid rgba(215,255,63,.35); color: var(--accent); }
+    .pillar-icon svg { width: 21px; height: 21px; }
+    .pillar h3 { margin: 0 0 9px; font: 800 1.55rem/.95 var(--display); text-transform: uppercase; }
+    .pillar p { margin: 0; color: var(--muted); font-size: .81rem; line-height: 1.65; }
+
+    /* Journey */
+    .journey-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+    .journey-step { padding: 28px 20px 10px 0; position: relative; }
+    .journey-step:not(:last-child)::after { content: ""; position: absolute; height: 1px; top: 39px; left: 66px; right: 18px; background: var(--line); }
+    .step-no { position: relative; z-index: 1; width: 27px; height: 27px; display: grid; place-items: center; border: 1px solid var(--accent); background: var(--bg); color: var(--accent); font-size: .65rem; font-weight: 800; }
+    .journey-step h3 { margin: 26px 0 8px; font: 800 1.5rem/.95 var(--display); text-transform: uppercase; }
+    .journey-step p { max-width: 230px; color: var(--muted); font-size: .82rem; }
+
+    /* Sponsors */
+    .sponsor-section { position: relative; overflow: hidden; background: #111a1f; }
+    .sponsor-section::before {
+      content: "PARTNER"; position: absolute; top: 25px; right: -35px;
+      font: 900 clamp(7rem, 19vw, 18rem)/.8 var(--display); letter-spacing: -.05em;
+      color: rgba(255,255,255,.025); pointer-events: none;
+    }
+    .sponsor-layout { display: grid; grid-template-columns: 1.04fr .96fr; gap: 60px; align-items: center; position: relative; }
+    .sponsor-copy h2 { margin: 16px 0 20px; font: 900 clamp(3.2rem, 6vw, 6rem)/.83 var(--display); text-transform: uppercase; }
+    .sponsor-copy p { color: #aeb9b8; max-width: 520px; }
+    .sponsor-list { display: grid; gap: 12px; margin: 28px 0 32px; }
+    .sponsor-list div { display: flex; align-items: center; gap: 12px; color: #d7dfdc; font-size: .86rem; }
+    .check { flex: 0 0 20px; width: 20px; height: 20px; display: grid; place-items: center; color: var(--dark); background: var(--accent); font-size: .75rem; font-weight: 900; }
+    .sponsor-card { padding: 32px; background: #0a1115; border: 1px solid rgba(215,255,63,.25); box-shadow: 18px 18px 0 rgba(215,255,63,.06); }
+    .sponsor-card-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .sponsor-card-top span { color: var(--accent); font-size: .65rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+    .sponsor-card-top b { font: 800 1.4rem var(--display); }
+    .sponsor-card h3 { margin: 25px 0 10px; font: 800 2rem/.95 var(--display); text-transform: uppercase; }
+    .sponsor-card p { color: var(--muted); font-size: .85rem; }
+    .support-options { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 24px; }
+    .support-options span { padding: 12px; border: 1px solid var(--line); color: #c7d0cd; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+
+    /* Video / channel */
+    .channel-banner { padding: 54px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .channel-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .channel-left { display: flex; align-items: center; gap: 22px; }
+    .youtube-icon { width: 58px; height: 58px; display: grid; place-items: center; color: var(--accent); border: 1px solid rgba(215,255,63,.4); }
+    .youtube-icon svg { width: 27px; height: 27px; }
+    .channel-left h2 { margin: 0 0 4px; font: 800 2rem/.9 var(--display); text-transform: uppercase; }
+    .channel-left p { margin: 0; color: var(--muted); font-size: .82rem; }
+
+    /* Footer */
+    footer { padding: 36px 0 28px; }
+    .footer-top { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding-bottom: 27px; border-bottom: 1px solid var(--line); }
+    .footer-note { color: #7f8b8b; font-size: .72rem; }
+    .footer-links { display: flex; gap: 22px; color: #aab5b2; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 20px; color: #667477; font-size: .65rem; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    @media (max-width: 950px) {
+      .nav-links { gap: 17px; }
+      .nav-links a:not(.btn) { font-size: .64rem; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero { min-height: auto; padding-top: 150px; }
+      .hero-copy { max-width: 740px; }
+      .hero-visual { margin: 12px -30px 0 0; max-width: 790px; justify-self: center; }
+      .hero h1 { max-width: 760px; }
+      .about-grid { gap: 35px; }
+      .pillar-grid { grid-template-columns: repeat(2, 1fr); }
+      .sponsor-layout { gap: 32px; }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: min(var(--max), calc(100% - 34px)); }
+      .section { padding: 78px 0; }
+      .nav-inner { height: 69px; }
+      .brand { min-width: 0; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links {
+        display: none; position: absolute; top: 69px; left: 0; right: 0;
+        padding: 18px 22px 23px; background: rgba(9,13,16,.98);
+        border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 18px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a:not(.btn) { font-size: .78rem; }
+      .nav-cta { width: 100%; }
+      .hero { padding: 128px 0 58px; }
+      .hero h1 { font-size: clamp(4.3rem, 17vw, 7rem); }
+      .hero-lead { font-size: .92rem; }
+      .hero-visual { margin-right: -15px; margin-left: -10px; }
+      .orbit { width: 230px; height: 230px; }
+      .facts-grid { grid-template-columns: 1fr; }
+      .fact { min-height: 78px; padding: 17px 22px; border-right: 0; border-bottom: 1px solid rgba(6,16,18,.2); }
+      .fact:last-child { border-bottom: 0; }
+      .fact strong { font-size: 2rem; }
+      .about-grid, .sponsor-layout { grid-template-columns: 1fr; }
+      .about-panel { min-height: 330px; }
+      .pillar-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .pillar { min-height: 230px; padding: 20px 16px; }
+      .pillar h3 { font-size: 1.35rem; }
+      .pillar p { font-size: .75rem; }
+      .journey-grid { grid-template-columns: 1fr 1fr; row-gap: 22px; }
+      .journey-step:not(:last-child)::after { display: none; }
+      .journey-step { padding-right: 12px; }
+      .channel-inner, .footer-top, .footer-bottom { align-items: flex-start; flex-direction: column; }
+      .channel-inner .btn { width: 100%; }
+      .channel-left h2 { font-size: 1.7rem; }
+      .footer-links { flex-wrap: wrap; }
+      .support-options { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 390px) {
+      .pillar-grid { grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; }
+      .journey-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* Accounts, news and protected admin publishing */
+    .hr-news-grid { align-items: stretch; }
+    .hr-news-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+    .hr-news-image-wrap { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: linear-gradient(135deg,#102b47,#11191f); }
+    .hr-news-image { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s ease; }
+    .hr-news-card:hover .hr-news-image { transform: scale(1.035); }
+    .hr-news-placeholder { width: 100%; height: 100%; display: grid; place-items: center; color: var(--accent); font: 900 3.2rem var(--display); letter-spacing: -.08em; }
+    .hr-news-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+    .hr-news-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; line-height: 1.4; }
+    .hr-news-category { display: inline-flex; padding: 5px 8px; color: #10170a; background: var(--accent); font-size: .59rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    .hr-news-date { color: #93a2a8; font-size: .65rem; font-weight: 700; }
+    .hr-news-card h3 { margin-top: 15px; }
+    .hr-news-card details { margin-top: auto; padding-top: 15px; }
+    .hr-news-card details p { margin: 14px 0 0; line-height: 1.75; }
+    .hr-news-scheduled { margin-top: 12px; color: #ffcf65; font-size: .62rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    .hr-image-preview { display: flex; align-items: center; gap: 14px; padding: 10px; border: 1px solid var(--line); color: var(--muted); font-size: .72rem; }
+    .hr-image-preview img { width: 120px; aspect-ratio: 16/9; object-fit: cover; }
+    .hr-field-help { color: #87959b; font-size: .68rem; font-weight: 500; letter-spacing: 0; }
+    @media (prefers-reduced-motion: reduce) { .hr-news-image { transition: none; } }
+
+    .hr-news-section { background: #0c151c; border-block: 1px solid var(--line); }
+    .hr-news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .hr-news-card { padding: 24px; background: linear-gradient(145deg,#17232c,#0d151b); border: 1px solid var(--line); min-width: 0; }
+    .hr-news-meta { color: var(--accent); font-size: .65rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .hr-news-card h3 { margin: 13px 0 10px; font: 800 1.8rem/.95 var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
+    .hr-news-card p { color: var(--muted); font-size: .85rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .hr-news-card details { border-top: 1px solid var(--line); padding-top: 13px; }
+    .hr-news-card summary { color: var(--accent); cursor: pointer; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .hr-status { display: block; min-height: 1.5em; color: var(--muted); font-size: .8rem; }
+    .hr-status.error { color: #ff8e8e; }
+    .hr-status.success { color: #b6e9a1; }
+    .hr-admin-section { background: #101b23; border-bottom: 1px solid var(--line); }
+    .hr-admin-form { max-width: 850px; padding: 28px; background: #091117; border: 1px solid rgba(242,197,50,.28); display: grid; gap: 18px; }
+    .hr-form-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; }
+    .hr-admin-form label, .hr-auth-form label { display: grid; gap: 8px; color: #dce5e8; font-size: .75rem; font-weight: 800; letter-spacing: .04em; }
+    .hr-admin-form input, .hr-admin-form textarea, .hr-admin-form select, .hr-auth-form input {
+      width: 100%; padding: 13px 14px; color: var(--ink); background: #111d26; border: 1px solid rgba(255,255,255,.16);
+      border-radius: 2px; font: 500 .9rem var(--body); outline: none;
+    }
+    .hr-admin-form input:focus, .hr-admin-form textarea:focus, .hr-admin-form select:focus, .hr-auth-form input:focus { border-color: var(--accent); }
+    .hr-admin-form textarea { resize: vertical; line-height: 1.55; }
+    .hr-admin-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
+    .hr-dialog { width: min(520px, calc(100% - 28px)); max-width: 520px; padding: 0; border: 1px solid rgba(242,197,50,.38); background: #0b141b; color: var(--ink); box-shadow: 0 25px 90px #000b; }
+    .hr-dialog::backdrop { background: rgba(1,6,12,.78); backdrop-filter: blur(7px); }
+    .hr-dialog-card { padding: 28px; }
+    .hr-dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+    .hr-dialog-head h2 { margin: 10px 0 20px; font: 900 2.8rem/.85 var(--display); text-transform: uppercase; }
+    .hr-close { width: 36px; height: 36px; border: 1px solid var(--line); color: var(--ink); background: transparent; font-size: 1.5rem; cursor: pointer; }
+    .hr-auth-tabs { display: flex; gap: 7px; padding: 4px; background: #111d26; margin-bottom: 17px; }
+    .hr-auth-tabs button { flex: 1; padding: 11px 8px; border: 0; color: #afbdc8; background: transparent; font: 800 .7rem var(--body); text-transform: uppercase; letter-spacing: .07em; cursor: pointer; }
+    .hr-auth-tabs button.active { background: var(--accent); color: #071014; }
+    .hr-auth-form { display: grid; gap: 15px; margin-top: 16px; }
+    .hr-auth-form .btn { width: 100%; }
+    .hr-hint, .hr-privacy-note { color: #86959c; font-size: .69rem; }
+    .hr-privacy-note { margin: 23px 0 0; padding-top: 16px; border-top: 1px solid var(--line); line-height: 1.5; }
+    .hr-user-mark { width: 52px; height: 52px; display: grid; place-items: center; background: var(--accent); color: #071014; border-radius: 50%; font: 900 1.2rem var(--display); }
+    #profileView h3 { margin: 15px 0 2px; font: 800 1.8rem var(--display); text-transform: uppercase; }
+    .hr-muted { color: var(--muted); font-size: .82rem; overflow-wrap: anywhere; }
+    .hr-role { display: inline-block; padding: 5px 9px; margin: 7px 0 20px; background: rgba(242,197,50,.12); border: 1px solid rgba(242,197,50,.3); color: var(--accent); font-size: .63rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    #profileAdminLink .btn { width: 100%; margin-bottom: 10px; }
+    .hr-signout { width: 100%; }
+    [hidden] { display: none !important; }
+    @media (max-width: 850px) { .hr-news-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 700px) {
+      .hr-news-grid, .hr-form-grid { grid-template-columns: 1fr; }
+      .hr-admin-form, .hr-dialog-card { padding: 20px; }
+    }
+
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#inicio" aria-label="Hollow Racing, inicio">
+        <img class="brand-crest" src="assets/hollow-racing-crest.jpg" alt="Escudo oficial de Hollow Racing F1 Team">
+        <span class="brand-name">Hollow Racing<small>F1 TEAM · STEM RACING</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="21" height="21"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#equipo">La escudería</a>
+        <a href="#proyecto">El proyecto</a>
+        <a href="#stem">STEM Racing</a>
+        <a href="#patrocinio">Patrocinio</a>
+        <a class="btn nav-cta" href="#" id="accountOpen">Mi cuenta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Una nueva generación en la parrilla</span>
+          <h1>Diseñamos.<span>Competimos.</span>Avanzamos.</h1>
+          <p class="hero-lead">Somos <strong>Hollow Racing</strong>, una escudería de STEM Racing en categoría Entry. Un proyecto donde la creatividad, la ingeniería y el trabajo en equipo se convierten en velocidad.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#patrocinio">Conviértete en patrocinador <span>↗</span></a>
+            <a class="btn btn-outline" href="https://www.youtube.com/@HollowRacing" target="_blank" rel="noopener noreferrer">Ver nuestro canal <span>▶</span></a>
+          </div>
+          <div class="hero-note">El futuro no espera. Nosotros tampoco.</div>
+        </div>
+
+        <div class="hero-visual" aria-label="Ilustración conceptual de un monoplaza de STEM Racing">
+          <div class="orbit"></div><div class="speedline one"></div><div class="speedline two"></div>
+          <div class="visual-frame">
+            <img class="hero-crest" src="assets/hollow-racing-crest.jpg" alt="Escudo de Hollow Racing F1 Team">
+            <span class="visual-label">HOLLOW RACING // F1 TEAM</span>
+            <svg class="car-art" viewBox="0 0 820 390" role="img" aria-labelledby="carTitle carDesc">
+              <title id="carTitle">Monoplaza conceptual de Hollow Racing</title>
+              <desc id="carDesc">Ilustración estilizada de un coche de carreras en verde lima y negro, creada como elemento gráfico de la web.</desc>
+              <defs>
+                <linearGradient id="bodyPaint" x1="0" y1="0" x2="0.9" y2="1">
+                  <stop offset="0" stop-color="#f0ff9a"/><stop offset=".34" stop-color="#f2c532"/><stop offset="1" stop-color="#1768b1"/>
+                </linearGradient>
+                <linearGradient id="darkPaint" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#33434a"/><stop offset="1" stop-color="#0b1216"/>
+                </linearGradient>
+                <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#98b9bd"/><stop offset="1" stop-color="#24343b"/>
+                </linearGradient>
+                <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <path d="M68 300 L745 300" stroke="#f2c532" stroke-opacity=".22" stroke-width="2" stroke-dasharray="10 14"/>
+              <path d="M115 325 L760 325" stroke="#fff" stroke-opacity=".09" stroke-width="1"/>
+              <ellipse cx="432" cy="300" rx="310" ry="27" fill="#000" opacity=".5"/>
+              <ellipse cx="432" cy="300" rx="265" ry="15" fill="#f2c532" opacity=".13" filter="url(#glow)"/>
+              <!-- rear wing -->
+              <path d="M614 150 L734 139 L741 151 L628 169 Z" fill="#0c1519" stroke="#f2c532" stroke-width="3"/>
+              <path d="M643 164 L651 235 M713 153 L704 223" stroke="#d2a51c" stroke-width="8"/>
+              <!-- rear wheel -->
+              <g transform="translate(618 246)">
+                <ellipse rx="55" ry="75" fill="#080c0f" stroke="#536166" stroke-width="5"/>
+                <ellipse rx="34" ry="53" fill="#1c292f" stroke="#819092" stroke-width="3"/>
+                <ellipse rx="10" ry="17" fill="#f2c532"/>
+                <path d="M0 -43V43M-25 -22L25 22M-25 22L25 -22" stroke="#708084" stroke-width="4"/>
+              </g>
+              <!-- front wheel -->
+              <g transform="translate(230 260)">
+                <ellipse rx="48" ry="66" fill="#080c0f" stroke="#536166" stroke-width="5"/>
+                <ellipse rx="29" ry="46" fill="#1c292f" stroke="#819092" stroke-width="3"/>
+                <ellipse rx="9" ry="15" fill="#f2c532"/>
+                <path d="M0 -36V36M-21 -18L21 18M-21 18L21 -18" stroke="#708084" stroke-width="4"/>
+              </g>
+              <!-- chassis and nose -->
+              <path d="M115 237 L200 222 L258 207 L334 197 L391 179 L493 181 L567 199 L648 221 L695 235 L682 254 L620 260 L565 250 L490 245 L392 247 L300 251 L221 262 L153 261 L108 251 Z" fill="url(#bodyPaint)" stroke="#ffe58a" stroke-width="2"/>
+              <path d="M112 237 L42 243 L20 255 L119 263 L178 257 L201 246 L158 236 Z" fill="#f2c532" stroke="#ffe58a" stroke-width="2"/>
+              <path d="M30 245 L14 244 L6 257 L106 273 L135 265 L111 257 Z" fill="#111a1e" stroke="#83951d" stroke-width="3"/>
+              <path d="M642 222 L720 211 L759 226 L746 239 L680 250 Z" fill="#172329" stroke="#f2c532" stroke-width="3"/>
+              <!-- cockpit -->
+              <path d="M356 195 Q371 137 435 127 Q495 125 530 194 L499 208 L386 207 Z" fill="url(#darkPaint)" stroke="#bce738" stroke-width="3"/>
+              <path d="M385 183 Q399 143 437 141 Q476 142 493 184 L474 192 L397 194 Z" fill="url(#glass)" opacity=".92"/>
+              <path d="M435 142 L438 192" stroke="#f2c532" stroke-opacity=".5" stroke-width="2"/>
+              <!-- air intake -->
+              <path d="M475 178 Q491 149 515 149 Q536 153 543 188 L526 199 L488 196 Z" fill="#0b1216" stroke="#1768b1" stroke-width="3"/>
+              <!-- sidepod graphic -->
+              <path d="M268 220 Q340 202 391 211 L390 241 Q326 242 273 252 L237 249 Z" fill="#172329"/>
+              <path d="M286 224 L376 218" stroke="#f2c532" stroke-width="4"/>
+              <path d="M296 236 L357 232" stroke="#f4f8e5" stroke-opacity=".75" stroke-width="2"/>
+              <!-- front suspension -->
+              <path d="M224 220 L274 257 M245 215 L300 249 M573 205 L617 236 M565 217 L615 252" stroke="#a8b8b7" stroke-width="5"/>
+              <!-- front wing -->
+              <path d="M47 267 Q113 258 182 264 L210 275 L186 289 L43 283 Z" fill="#10191d" stroke="#f2c532" stroke-width="3"/>
+              <path d="M49 277 L183 279" stroke="#f2c532" stroke-width="3"/>
+              <!-- branding -->
+              <text x="314" y="235" fill="#eaff9b" font-family="Arial,sans-serif" font-size="18" font-weight="900" letter-spacing="3">HOLLOW</text>
+              <text x="317" y="247" fill="#f2c532" font-family="Arial,sans-serif" font-size="6" font-weight="700" letter-spacing="2">RACING</text>
+              <!-- details -->
+              <path d="M145 236 L199 229 M530 211 L584 225" stroke="#f5ffbf" stroke-width="3" opacity=".75"/>
+              <path d="M155 255 L206 251 M520 239 L574 244" stroke="#273b13" stroke-width="4"/>
+              <circle cx="165" cy="247" r="4" fill="#ffe58a"/><circle cx="582" cy="228" r="4" fill="#ffe58a"/>
+            </svg>
+            <div class="visual-foot"><span>Ingeniería · Diseño · Equipo</span><span>Entry class</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Datos del equipo">
+      <div class="wrap facts-grid">
+        <div class="fact"><strong>01</strong><span>Una escudería<br>con ambición</span></div>
+        <div class="fact"><strong>ENTRY</strong><span>Nuestra categoría<br>de competición</span></div>
+        <div class="fact"><strong>STEM</strong><span>Ciencia, tecnología,<br>ingeniería y matemáticas</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="equipo">
+      <div class="wrap about-grid">
+        <div class="about-copy reveal">
+          <span class="eyebrow">La escudería</span>
+          <h2>Más que un coche.<br><span class="highlight">Una idea en movimiento.</span></h2>
+          <p><strong>Hollow Racing</strong> nace de la pasión por el motorsport y las ganas de llevar esa pasión mucho más allá de la pista. Participamos en STEM Racing, categoría Entry, un desafío que combina diseño, tecnología, estrategia y comunicación.</p>
+          <p>Trabajamos para convertir una idea en un monoplaza: aprendemos, diseñamos, tomamos decisiones y mejoramos en cada etapa. Cada avance es una oportunidad para acercarnos a nuestro objetivo.</p>
+          <a class="btn btn-outline" href="#proyecto">Descubre el proyecto <span>↓</span></a>
+        </div>
+        <div class="about-panel reveal">
+          <div class="panel-number">HR.</div>
+          <div class="panel-title">El siguiente paso empieza aquí.</div>
+          <p class="panel-copy">Talento, curiosidad y determinación. Somos un equipo que quiere aprender haciendo y demostrar de lo que es capaz.</p>
+          <div class="panel-bottom">Hollow Racing · STEM Racing Entry</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pillars" id="proyecto">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Dentro del proyecto</span>
+          <h2>La velocidad se <span class="highlight">construye</span>.</h2>
+          <p>Detrás de cada coche hay mucho más que una carrera. Estas son algunas de las áreas que dan forma al reto de Hollow Racing.</p>
+        </div>
+        <div class="pillar-grid">
+          <article class="pillar reveal">
+            <div class="pillar-index">01 / DISEÑO</div>
+            <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20 15.5 4.5a2.1 2.1 0 0 1 3.3 2.6L7.5 22H4z"/><path d="m13 8 3 2M4 20h8"/></svg></div>
+            <h3>Diseño digital</h3>
+            <p>Desarrollamos el concepto del monoplaza mediante diseño 3D con Tinkercad.</p>
+          </article>
+          <article class="pillar reveal">
+            <div class="pillar-index">02 / INGENIERÍA</div>
+            <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12"/><circle cx="12" cy="12" r="5"/></svg></div>
+            <h3>Ingeniería</h3>
+            <p>Buscamos soluciones de diseño que nos permitan desarrollar un coche competitivo.</p>
+          </article>
+          <article class="pillar reveal">
+            <div class="pillar-index">03 / ESTRATEGIA</div>
+            <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 6-7"/><path d="M16 6h4v4"/></svg></div>
+            <h3>Planificación</h3>
+            <p>Organizamos el trabajo y los recursos para hacer avanzar el proyecto en equipo.</p>
+          </article>
+          <article class="pillar reveal">
+            <div class="pillar-index">04 / EQUIPO</div>
+            <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 3 4.5V20"/></svg></div>
+            <h3>Trabajo en equipo</h3>
+            <p>Compartimos ideas, aprendemos de los retos y construimos algo que nos representa.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stem">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">De la idea a la competición</span>
+          <h2>Un reto. <span class="highlight">Cuatro etapas.</span></h2>
+          <p>STEM Racing conecta el mundo del motorsport con el aprendizaje práctico: diseñar, desarrollar, presentar y competir.</p>
+        </div>
+        <div class="journey-grid">
+          <article class="journey-step reveal">
+            <div class="step-no">01</div>
+            <h3>Imaginar</h3>
+            <p>Investigar el reto, generar ideas y definir el concepto del coche.</p>
+          </article>
+          <article class="journey-step reveal">
+            <div class="step-no">02</div>
+            <h3>Diseñar</h3>
+            <p>Dar forma al monoplaza y tomar decisiones desde el diseño y la ingeniería.</p>
+          </article>
+          <article class="journey-step reveal">
+            <div class="step-no">03</div>
+            <h3>Desarrollar</h3>
+            <p>Preparar el proyecto, revisar el trabajo y aprender de cada prueba.</p>
+          </article>
+          <article class="journey-step reveal">
+            <div class="step-no">04</div>
+            <h3>Competir</h3>
+            <p>Presentar el esfuerzo del equipo y llevar el trabajo hasta la pista.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sponsor-section" id="patrocinio">
+      <div class="wrap sponsor-layout">
+        <div class="sponsor-copy reveal">
+          <span class="eyebrow">Tu marca puede formar parte</span>
+          <h2>Impulsa el talento.<br><span class="highlight">Acelera el futuro.</span></h2>
+          <p>Para llegar más lejos necesitamos aliados. El patrocinio ayuda a hacer posible el desarrollo del proyecto y, al mismo tiempo, conecta a las empresas con una iniciativa joven que une innovación, tecnología y pasión por el motorsport.</p>
+          <div class="sponsor-list">
+            <div><span class="check">✓</span> Asociación con un proyecto educativo y tecnológico.</div>
+            <div><span class="check">✓</span> Oportunidades de visibilidad para tu marca.</div>
+            <div><span class="check">✓</span> Apoyo directo al talento y la iniciativa juvenil.</div>
+          </div>
+          <a class="btn" href="https://www.youtube.com/@HollowRacing" target="_blank" rel="noopener noreferrer">Hablemos de patrocinio <span>↗</span></a>
+        </div>
+        <aside class="sponsor-card reveal">
+          <div class="sponsor-card-top"><span>Hollow Racing · Partners</span><b>HR / 01</b></div>
+          <h3>Conduce el proyecto con nosotros.</h3>
+          <p>Hay muchas formas de colaborar. Podemos estudiar una propuesta adaptada a cada empresa y a las necesidades del equipo.</p>
+          <div class="support-options">
+            <span>Apoyo económico</span>
+            <span>Materiales y recursos</span>
+            <span>Conocimiento técnico</span>
+            <span>Colaboración y difusión</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+
+    <section class="section hr-news-section" id="noticias">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Actualidad Hollow Racing</span>
+          <h2>Noticias de la <span class="highlight">escudería.</span></h2>
+          <p>Resultados, avances del monoplaza, novedades del equipo y noticias de la competición.</p>
+        </div>
+        <div id="newsStatus" class="hr-status" role="status">Cargando noticias…</div>
+        <div id="newsGrid" class="hr-news-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section hr-admin-section" id="adminPanel" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Área de administración</span>
+          <h2>Publicar una <span class="highlight">noticia.</span></h2>
+          <p>Este espacio solo está disponible para las cuentas autorizadas como administradoras de Hollow Racing.</p>
+        </div>
+        <form id="newsForm" class="hr-admin-form">
+          <div class="hr-form-grid">
+            <label>Título de la noticia
+              <input name="title" type="text" maxlength="120" required placeholder="Ej. ¡Novedades del monoplaza!">
+            </label>
+            <label>Categoría
+              <select name="category" required>
+                <option value="Novedades del equipo">Novedades del equipo</option>
+                <option value="Competición">Competición</option>
+                <option value="Desarrollo del monoplaza">Desarrollo del monoplaza</option>
+                <option value="STEM Racing">STEM Racing</option>
+              </select>
+            </label>
+          </div>
+          <div class="hr-form-grid">
+            <label>Fecha y hora de publicación
+              <input name="publishedAt" id="newsPublishedAt" type="datetime-local" required>
+            </label>
+            <label>Fotografía de la noticia
+              <input name="image" id="newsImage" type="file" accept="image/jpeg,image/png,image/webp">
+              <small class="hr-field-help">JPG, PNG o WebP · máximo 5 MB · opcional</small>
+            </label>
+          </div>
+          <div id="newsImagePreview" class="hr-image-preview" hidden>
+            <img id="newsImagePreviewImg" alt="Vista previa de la fotografía seleccionada">
+            <span>Vista previa de la imagen</span>
+          </div>
+          <label>Resumen
+            <textarea name="excerpt" rows="2" maxlength="240" required placeholder="Una breve presentación para la tarjeta de noticias."></textarea>
+          </label>
+          <label>Contenido
+            <textarea name="content" rows="7" maxlength="12000" required placeholder="Escribe aquí la noticia completa…"></textarea>
+          </label>
+          <div class="hr-admin-actions">
+            <button type="submit" class="btn">Publicar noticia ↗</button>
+            <span id="adminStatus" class="hr-status" role="status"></span>
+          </div>
+          <p class="hr-field-help">Las noticias con fecha futura quedarán programadas y se mostrarán públicamente al llegar esa fecha.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="channel-banner">
+      <div class="wrap channel-inner">
+        <div class="channel-left">
+          <div class="youtube-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </div>
+          <div>
+            <h2>Sigue nuestra evolución.</h2>
+            <p>En nuestro canal compartimos el camino de Hollow Racing.</p>
+          </div>
+        </div>
+        <a class="btn btn-outline" href="https://www.youtube.com/@HollowRacing" target="_blank" rel="noopener noreferrer">YouTube · @hollowracing <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand" href="#inicio">
+          <img class="brand-crest footer-crest" src="assets/hollow-racing-crest.jpg" alt="Escudo oficial de Hollow Racing F1 Team">
+          <span class="brand-name">Hollow Racing<small>F1 TEAM · STEM RACING</small></span>
+        </a>
+        <div class="footer-links">
+          <a href="#equipo">Equipo</a><a href="#proyecto">Proyecto</a><a href="#patrocinio">Patrocinio</a>
+          <a href="https://www.youtube.com/@HollowRacing" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Hollow Racing. Todos los derechos reservados.</span>
+        <span>Diseñado para la próxima vuelta.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Abrir menú");
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add("visible"));
+    }
+  </script>
+
+  <dialog id="accountDialog" class="hr-dialog" aria-labelledby="accountDialogTitle">
+    <div class="hr-dialog-card">
+      <div class="hr-dialog-head">
+        <div>
+          <span class="eyebrow">Hollow Racing F1 Team</span>
+          <h2 id="accountDialogTitle">Tu cuenta.</h2>
+        </div>
+        <button type="button" class="hr-close" id="accountClose" aria-label="Cerrar">×</button>
+      </div>
+
+      <div id="authView">
+        <div class="hr-auth-tabs">
+          <button type="button" class="active" id="showLogin">Iniciar sesión</button>
+          <button type="button" id="showRegister">Crear cuenta</button>
+        </div>
+        <p id="authStatus" class="hr-status" role="status">Conecta el servicio de cuentas para empezar.</p>
+
+        <form id="loginForm" class="hr-auth-form">
+          <label>Correo electrónico
+            <input name="email" type="email" autocomplete="email" required placeholder="tu@correo.com">
+          </label>
+          <label>Contraseña
+            <input name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="Tu contraseña">
+          </label>
+          <button type="submit" class="btn">Entrar en mi cuenta</button>
+        </form>
+
+        <form id="registerForm" class="hr-auth-form" hidden>
+          <label>Nombre visible
+            <input name="displayName" type="text" autocomplete="name" maxlength="60" required placeholder="Cómo quieres aparecer">
+          </label>
+          <label>Correo electrónico
+            <input name="email" type="email" autocomplete="email" required placeholder="tu@correo.com">
+          </label>
+          <label>Contraseña
+            <input name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="Mínimo 8 caracteres">
+          </label>
+          <button type="submit" class="btn">Crear mi cuenta</button>
+          <p class="hr-hint">Puede que tengas que confirmar el correo electrónico antes de iniciar sesión.</p>
+        </form>
+      </div>
+
+      <div id="profileView" hidden>
+        <div class="hr-user-mark">HR</div>
+        <h3 id="profileName">Mi perfil</h3>
+        <p id="profileEmail" class="hr-muted"></p>
+        <span id="profileRole" class="hr-role">Miembro</span>
+        <div id="profileAdminLink" hidden>
+          <a class="btn" href="#adminPanel" id="goAdmin">Abrir panel de administración</a>
+        </div>
+        <button type="button" class="btn btn-outline hr-signout" id="signOut">Cerrar sesión</button>
+      </div>
+
+      <p class="hr-privacy-note">Las cuentas se gestionan mediante un servicio de autenticación externo. Hollow Racing no debe pedir ni publicar contraseñas.</p>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

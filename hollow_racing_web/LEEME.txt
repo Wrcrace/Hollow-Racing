@@ -1,0 +1,43 @@
+HOLLOW RACING — NOTICIAS CON FOTOGRAFÍAS, FECHA Y CATEGORÍA
+
+ARCHIVOS
+- index.html: página web de Hollow Racing, con la sección de noticias.
+- assets/hollow-racing-crest.jpg: escudo oficial.
+- app.js: registro, inicio/cierre de sesión, carga de noticias, subida de fotos y programación.
+- supabase-config.js: URL y clave publishable del proyecto.
+- schema.sql: tablas, permisos de administrador, políticas RLS y bucket de imágenes.
+- LEEME.txt: instrucciones.
+
+NOVEDADES EN LA SECCIÓN DE NOTICIAS
+- Cada noticia puede tener una fotografía JPG, PNG o WebP de hasta 5 MB.
+- Las tarjetas muestran fotografía, categoría, fecha/hora, título y resumen.
+- Cada tarjeta incorpora “Leer noticia” para desplegar el contenido completo.
+- Categorías: Novedades del equipo, Competición, Desarrollo del monoplaza y STEM Racing.
+- El administrador puede elegir día y hora de publicación.
+- Las publicaciones con fecha futura quedan programadas y no son visibles para el público hasta que llega esa fecha.
+- El panel de administración muestra también las noticias programadas al administrador.
+
+CONFIGURACIÓN DE SUPABASE
+Si ya configuraste Supabase para la versión anterior, vuelve a ejecutar el nuevo schema.sql completo en el SQL Editor. Está preparado para actualizar el esquema existente y crear el bucket `news-images`.
+Si todavía no configuraste Supabase:
+1. Crea un proyecto en https://supabase.com/.
+2. Ejecuta el archivo schema.sql completo en SQL Editor.
+3. En Project Settings / API copia Project URL y Publishable key (o anon key pública antigua).
+4. Pega esos valores en supabase-config.js.
+5. En Authentication / URL Configuration configura Site URL y Redirect URLs con la dirección de tu web.
+6. Registra tu cuenta desde la web y confirma el correo.
+7. Promueve esa cuenta a administradora ejecutando la sentencia comentada al final de schema.sql, sustituyendo TU_CORREO_DE_ADMIN por el correo que registraste.
+
+PROBAR EN LOCAL
+Abre una terminal en la carpeta y ejecuta:
+    python -m http.server 8000
+Abre después:
+    http://localhost:8000
+
+SEGURIDAD
+- No introduzcas nunca una secret key ni service_role en el navegador.
+- La web solo utiliza la URL y la clave publishable.
+- Las políticas RLS de PostgreSQL limitan la creación de noticias a administradores.
+- La política de Storage limita la subida de imágenes a administradores.
+- Las imágenes son públicas para que los visitantes puedan ver las fotos de las noticias; solo los administradores pueden subirlas desde la aplicación.
+- Mantén activada la confirmación del correo electrónico.
